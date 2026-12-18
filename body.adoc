@@ -417,6 +417,33 @@ The events which follow count slots for each of the states listed above.
 
 include::adoc_event_tables/topdown.adoc[]
 
+=== RVV (Vector Element) Events
+
+This group contains events that count vector arithmetic element operations performed by instructions from the V extension.  Unlike the INST.RVV.* events, which count vector instructions, these events count individual element arithmetic operations (which may be multiple per instruction depending on the vector length and element width).
+
+Each event in this group has both speculative (.SPEC) and non-speculative (.RET) versions, though only the non-speculative events are listed in the table below.
+
+The RVV.ELEMENT hierarchy includes optional qualifiers to restrict counting to unmasked (active) elements, and to count per element data type and width.  When UNMASKED is omitted, all element operations are counted regardless of masking.  When no data type or width is included in the event name (e.g., RVV.ELEMENT.RET), all element arithmetic operations are counted.
+
+.RVV Element Event Qualifiers
+[cols="20%,80%"]
+|===
+| UNMASKED | Count only unmasked (active) element arithmetic operations.  When omitted, element operations are counted regardless of masking.
+| INT | Integer element arithmetic operations of any width.
+| INT8 | 8-bit integer element arithmetic operations.
+| INT16 | 16-bit integer element arithmetic operations.
+| INT32 | 32-bit integer element arithmetic operations.
+| INT64 | 64-bit integer element arithmetic operations.
+| FP | Floating point element arithmetic operations of any precision.
+| FP8 | 8-bit (quarter precision) floating point element arithmetic operations.
+| FP16 | 16-bit (half precision) floating point element arithmetic operations.
+| FP32 | 32-bit (single precision) floating point element arithmetic operations.
+| FP64 | 64-bit (double precision) floating point element arithmetic operations.
+|===
+
+.RVV Element Events
+include::adoc_event_tables/rvv.adoc[]
+
 === Other Events
 
 This group contains general events that don't fall into other groups. 

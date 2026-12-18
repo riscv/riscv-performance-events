@@ -8,8 +8,8 @@
     {
         "EventName": "RVV.ELEMENT.RET",
         "EventCode": "0x0",
-        "BriefDescription": "Number of element arithmetic operations retired",
-        "PublicDescription": "Number of element arithmetic operations retired."
+        "BriefDescription": "Number of element arithmetic operations retired, regardless of masking",
+        "PublicDescription": "Number of element arithmetic operations retired, regardless of masking."
     },
     {
         "EventName": "RVV.ELEMENT.UNMASKED.INT.RET",
@@ -20,8 +20,8 @@
     {
         "EventName": "RVV.ELEMENT.INT.RET",
         "EventCode": "0x0",
-        "BriefDescription": "Number of integer element arithmetic operations retired",
-        "PublicDescription": "Number of integer element arithmetic operations retired."
+        "BriefDescription": "Number of integer element arithmetic operations retired, regardless of masking",
+        "PublicDescription": "Number of integer element arithmetic operations retired, regardless of masking."
     },
     {
         "EventName": "RVV.ELEMENT.UNMASKED.INT8.RET",
@@ -80,8 +80,8 @@
     {
         "EventName": "RVV.ELEMENT.FP.RET",
         "EventCode": "0x0",
-        "BriefDescription": "Number of floating point element arithmetic operations retired",
-        "PublicDescription": "Number of floating point element arithmetic operations retired."
+        "BriefDescription": "Number of floating point element arithmetic operations retired, regardless of masking",
+        "PublicDescription": "Number of floating point element arithmetic operations retired, regardless of masking."
     },
     {
         "EventName": "RVV.ELEMENT.UNMASKED.FP8.RET",
