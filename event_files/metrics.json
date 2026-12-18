@@ -205,8 +205,24 @@
         "MetricName": "TOPDOWN.BAD_SPECULATION.RATE",
         "BriefDescription": "Fraction of slots wasted due to incorrect speculations",
         "MetricExpr": "TOPDOWN.BAD_SPECULATION.SLOTS / TOPDOWN.SLOTS",
-        "MetricThreshold": "TOPDOWN.BAD_SPECULATION > 0.15",
+        "MetricThreshold": "TOPDOWN.BAD_SPECULATION.RATE > 0.15",
         "PublicDescription": "Fraction of slots wasted due to incorrect speculations",
+        "ScaleUnit": "100%"
+    },
+    {
+        "MetricName": "TOPDOWN.BAD_SPECULATION.MISPREDICT.RATE",
+        "BriefDescription": "Fraction of slots wasted due to mispredicted branch or jump instructions",
+        "MetricExpr": "TOPDOWN.BAD_SPECULATION.MISPREDICT.SLOTS / TOPDOWN.SLOTS",
+        "MetricThreshold": "TOPDOWN.BAD_SPECULATION.MISPREDICT.RATE > 0.1",
+        "PublicDescription": "Fraction of slots wasted due to mispredicted branch or jump instructions",
+        "ScaleUnit": "100%"
+    },
+    {
+        "MetricName": "TOPDOWN.BAD_SPECULATION.MEM_ORDERING.RATE",
+        "BriefDescription": "Fraction of slots wasted due to memory ordering violations",
+        "MetricExpr": "TOPDOWN.BAD_SPECULATION.MEM_ORDERING.SLOTS / TOPDOWN.SLOTS",
+        "MetricThreshold": "TOPDOWN.BAD_SPECULATION.MEM_ORDERING.RATE > 0.1",
+        "PublicDescription": "Fraction of slots wasted due to memory ordering violations",
         "ScaleUnit": "100%"
     },
     {
@@ -215,6 +231,46 @@
         "MetricExpr": "TOPDOWN.FRONTEND_BOUND.SLOTS / TOPDOWN.SLOTS",
         "MetricThreshold": "TOPDOWN.FRONTEND_BOUND.RATE > 0.15",
         "PublicDescription": "Fraction of slots unused due to the frontend's inability to supply enough uops",
+        "ScaleUnit": "100%"
+    },
+    {
+        "MetricName": "TOPDOWN.FRONTEND_BOUND.BANDWIDTH.RATE",
+        "BriefDescription": "Fraction of slots stalled in the frontend due to decode bandwidth limitations",
+        "MetricExpr": "TOPDOWN.FRONTEND_BOUND.BANDWIDTH.SLOTS / TOPDOWN.SLOTS",
+        "MetricThreshold": "TOPDOWN.FRONTEND_BOUND.BANDWIDTH.RATE > 0.1",
+        "PublicDescription": "Fraction of slots stalled in the frontend due to decode bandwidth limitations",
+        "ScaleUnit": "100%"
+    },
+    {
+        "MetricName": "TOPDOWN.FRONTEND_BOUND.LATENCY.RATE",
+        "BriefDescription": "Fraction of slots stalled in the frontend due to fetch latency",
+        "MetricExpr": "TOPDOWN.FRONTEND_BOUND.LATENCY.SLOTS / TOPDOWN.SLOTS",
+        "MetricThreshold": "TOPDOWN.FRONTEND_BOUND.LATENCY.RATE > 0.1",
+        "PublicDescription": "Fraction of slots stalled in the frontend due to fetch latency",
+        "ScaleUnit": "100%"
+    },
+    {
+        "MetricName": "TOPDOWN.FRONTEND_BOUND.LATENCY.ADDR.RATE",
+        "BriefDescription": "Fraction of slots stalled in the frontend due to fetch address translation latency",
+        "MetricExpr": "TOPDOWN.FRONTEND_BOUND.LATENCY.ADDR.SLOTS / TOPDOWN.SLOTS",
+        "MetricThreshold": "TOPDOWN.FRONTEND_BOUND.LATENCY.ADDR.RATE > 0.1",
+        "PublicDescription": "Fraction of slots stalled in the frontend due to fetch address translation latency",
+        "ScaleUnit": "100%"
+    },
+    {
+        "MetricName": "TOPDOWN.FRONTEND_BOUND.LATENCY.DATA.RATE",
+        "BriefDescription": "Fraction of slots stalled in the frontend due to fetch data latency",
+        "MetricExpr": "TOPDOWN.FRONTEND_BOUND.LATENCY.DATA.SLOTS / TOPDOWN.SLOTS",
+        "MetricThreshold": "TOPDOWN.FRONTEND_BOUND.LATENCY.DATA.RATE > 0.1",
+        "PublicDescription": "Fraction of slots stalled in the frontend due to fetch data latency",
+        "ScaleUnit": "100%"
+    },
+    {
+        "MetricName": "TOPDOWN.FRONTEND_BOUND.LATENCY.REDIRECT.RATE",
+        "BriefDescription": "Fraction of slots stalled in the frontend due to fetch pipeline bubbles from control transfer redirects",
+        "MetricExpr": "TOPDOWN.FRONTEND_BOUND.LATENCY.REDIRECT.SLOTS / TOPDOWN.SLOTS",
+        "MetricThreshold": "TOPDOWN.FRONTEND_BOUND.LATENCY.REDIRECT.RATE > 0.1",
+        "PublicDescription": "Fraction of slots stalled in the frontend due to fetch pipeline bubbles from control transfer redirects",
         "ScaleUnit": "100%"
     },
     {
@@ -227,10 +283,98 @@
     },
     {
         "MetricName": "TOPDOWN.BACKEND_BOUND.RATE",
-        "BriefDescription": "Fraction of slots unused due to the due to a lack of backend resources",
+        "BriefDescription": "Fraction of slots unused due to a lack of backend resources",
         "MetricExpr": "TOPDOWN.BACKEND_BOUND.SLOTS / TOPDOWN.SLOTS",
         "MetricThreshold": "TOPDOWN.BACKEND_BOUND.RATE > 0.15",
-        "PublicDescription": "Fraction of slots unused due to the due to a lack of backend resources",
+        "PublicDescription": "Fraction of slots unused due to a lack of backend resources",
+        "ScaleUnit": "100%"
+    },
+    {
+        "MetricName": "TOPDOWN.BACKEND_BOUND.CORE.RATE",
+        "BriefDescription": "Fraction of slots backend stalled due to non-memory operations",
+        "MetricExpr": "TOPDOWN.BACKEND_BOUND.CORE.SLOTS / TOPDOWN.SLOTS",
+        "MetricThreshold": "TOPDOWN.BACKEND_BOUND.CORE.RATE > 0.15",
+        "PublicDescription": "Fraction of slots backend stalled due to non-memory operations",
+        "ScaleUnit": "100%"
+    },
+    {
+        "MetricName": "TOPDOWN.BACKEND_BOUND.CORE.SERIALIZING.RATE",
+        "BriefDescription": "Fraction of slots backend stalled due to serializing operations like fence or CSR accesses",
+        "MetricExpr": "TOPDOWN.BACKEND_BOUND.CORE.SERIALIZING.SLOTS / TOPDOWN.SLOTS",
+        "MetricThreshold": "TOPDOWN.BACKEND_BOUND.CORE.SERIALIZING.RATE > 0.1",
+        "PublicDescription": "Fraction of slots backend stalled due to serializing operations like fence or CSR accesses",
+        "ScaleUnit": "100%"
+    },
+    {
+        "MetricName": "TOPDOWN.BACKEND_BOUND.MEMORY.RATE",
+        "BriefDescription": "Fraction of slots backend stalled due to load and store instructions",
+        "MetricExpr": "TOPDOWN.BACKEND_BOUND.MEMORY.SLOTS / TOPDOWN.SLOTS",
+        "MetricThreshold": "TOPDOWN.BACKEND_BOUND.MEMORY.RATE > 0.15",
+        "PublicDescription": "Fraction of slots backend stalled due to load and store instructions",
+        "ScaleUnit": "100%"
+    },
+    {
+        "MetricName": "TOPDOWN.BACKEND_BOUND.MEMORY.ADDR.RATE",
+        "BriefDescription": "Fraction of slots backend stalled waiting for data address generation and translation",
+        "MetricExpr": "TOPDOWN.BACKEND_BOUND.MEMORY.ADDR.SLOTS / TOPDOWN.SLOTS",
+        "MetricThreshold": "TOPDOWN.BACKEND_BOUND.MEMORY.ADDR.RATE > 0.15",
+        "PublicDescription": "Fraction of slots backend stalled waiting for data address generation and translation",
+        "ScaleUnit": "100%"
+    },
+    {
+        "MetricName": "TOPDOWN.BACKEND_BOUND.MEMORY.ADDR.TLB.L1_BOUND.RATE",
+        "BriefDescription": "Fraction of slots backend stalled waiting for data address translations that hit the L1 TLB",
+        "MetricExpr": "(TOPDOWN.BACKEND_BOUND.MEMORY.ADDR.SLOTS - TOPDOWN.BACKEND_BOUND.MEMORY.ADDR.TLB.L1_MISS.SLOTS) / TOPDOWN.SLOTS",
+        "MetricThreshold": "TOPDOWN.BACKEND_BOUND.MEMORY.ADDR.TLB.L1_BOUND.RATE > 0.15",
+        "PublicDescription": "Fraction of slots backend stalled waiting for data address translations that hit the L1 TLB",
+        "ScaleUnit": "100%"
+    },
+    {
+        "MetricName": "TOPDOWN.BACKEND_BOUND.MEMORY.ADDR.TLB.LL_BOUND.RATE",
+        "BriefDescription": "Fraction of slots backend stalled waiting for data address translations that hit the last-level TLB",
+        "MetricExpr": "(TOPDOWN.BACKEND_BOUND.MEMORY.ADDR.TLB.L1_MISS.SLOTS - TOPDOWN.BACKEND_BOUND.MEMORY.ADDR.TLB.LL_MISS.SLOTS) / TOPDOWN.SLOTS",
+        "MetricThreshold": "TOPDOWN.BACKEND_BOUND.MEMORY.ADDR.TLB.LL_BOUND.RATE > 0.15",
+        "PublicDescription": "Fraction of slots backend stalled waiting for data address translations that hit the last-level TLB",
+        "ScaleUnit": "100%"
+    },
+    {
+        "MetricName": "TOPDOWN.BACKEND_BOUND.MEMORY.ADDR.PAGE_WALK_BOUND.RATE",
+        "BriefDescription": "Fraction of slots backend stalled waiting for page walks after missing all TLBs",
+        "MetricExpr": "TOPDOWN.BACKEND_BOUND.MEMORY.ADDR.TLB.LL_MISS.SLOTS / TOPDOWN.SLOTS",
+        "MetricThreshold": "TOPDOWN.BACKEND_BOUND.MEMORY.ADDR.PAGE_WALK_BOUND.RATE > 0.15",
+        "PublicDescription": "Fraction of slots backend stalled waiting for page walks after missing all TLBs",
+        "ScaleUnit": "100%"
+    },
+    {
+        "MetricName": "TOPDOWN.BACKEND_BOUND.MEMORY.DATA.RATE",
+        "BriefDescription": "Fraction of slots backend stalled waiting for load reads or store writes to complete",
+        "MetricExpr": "TOPDOWN.BACKEND_BOUND.MEMORY.DATA.SLOTS / TOPDOWN.SLOTS",
+        "MetricThreshold": "TOPDOWN.BACKEND_BOUND.MEMORY.DATA.RATE > 0.15",
+        "PublicDescription": "Fraction of slots backend stalled waiting for load reads or store writes to complete",
+        "ScaleUnit": "100%"
+    },
+    {
+        "MetricName": "TOPDOWN.BACKEND_BOUND.MEMORY.DATA.L1_BOUND.RATE",
+        "BriefDescription": "Fraction of slots backend stalled awaiting loads or stores satisfied by the L1 cache",
+        "MetricExpr": "(TOPDOWN.BACKEND_BOUND.MEMORY.DATA.SLOTS - TOPDOWN.BACKEND_BOUND.MEMORY.DATA.L1_MISS.SLOTS) / TOPDOWN.SLOTS",
+        "MetricThreshold": "TOPDOWN.BACKEND_BOUND.MEMORY.DATA.L1_BOUND.RATE > 0.1",
+        "PublicDescription": "Fraction of slots backend stalled awaiting loads or stores satisfied by the L1 cache",
+        "ScaleUnit": "100%"
+    },
+    {
+        "MetricName": "TOPDOWN.BACKEND_BOUND.MEMORY.DATA.LL_BOUND.RATE",
+        "BriefDescription": "Fraction of slots backend stalled awaiting loads or stores satisfied by the last-level cache",
+        "MetricExpr": "(TOPDOWN.BACKEND_BOUND.MEMORY.DATA.L1_MISS.SLOTS - TOPDOWN.BACKEND_BOUND.MEMORY.DATA.LL_MISS.SLOTS) / TOPDOWN.SLOTS",
+        "MetricThreshold": "TOPDOWN.BACKEND_BOUND.MEMORY.DATA.LL_BOUND.RATE > 0.1",
+        "PublicDescription": "Fraction of slots backend stalled awaiting loads or stores satisfied by the last-level cache",
+        "ScaleUnit": "100%"
+    },
+    {
+        "MetricName": "TOPDOWN.BACKEND_BOUND.MEMORY.DATA.EXTERNAL_MEM_BOUND.RATE",
+        "BriefDescription": "Fraction of slots backend stalled awaiting loads or stores that missed the last-level cache",
+        "MetricExpr": "TOPDOWN.BACKEND_BOUND.MEMORY.DATA.LL_MISS.SLOTS / TOPDOWN.SLOTS",
+        "MetricThreshold": "TOPDOWN.BACKEND_BOUND.MEMORY.DATA.EXTERNAL_MEM_BOUND.RATE > 0.1",
+        "PublicDescription": "Fraction of slots backend stalled awaiting loads or stores that missed the last-level cache",
         "ScaleUnit": "100%"
     }
 ]

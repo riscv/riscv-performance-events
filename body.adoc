@@ -567,6 +567,24 @@ CACHE.LL.MISS * 60992 / CYCLES.REF
 
 NOTE: _The metric above does not account for prefetches or other traffic that might originate from the last-level cache, nor for any accesses that might bypass the last-level cache._
 
+=== Topdown Metrics
+
+Top-down Microarchitecture Analysis (TMA) metrics express the fraction of total available issue slots (TOPDOWN.SLOTS) attributed to each bottleneck state in the TMA hierarchy (see <<TOPDOWN Microarchitecture Analysis Events>>).  For L1 through L3 states, each metric simply divides the state's slot count by TOPDOWN.SLOTS; for example:
+
+[source]
+TOPDOWN.FRONTEND_BOUND.LATENCY.SLOTS / TOPDOWN.SLOTS
+
+For L4 Memory Bound states, the hardware events count slots stalled due to misses at each cache or TLB level (e.g., L1_MISS and LL_MISS) rather than slots stalled due to hits at each level.  To build the per-level L__x__ Bound metrics (e.g., L1_BOUND and LL_BOUND), subtract the slots stalled on misses at level L__x__ from the slots stalled on misses at the preceding level (or from the parent Memory Data / Memory Address slots for L1).
+
+For example, in a hierarchy with L1 and LL caches, the Memory Data L4 bound metrics are computed as follows.
+
+[source]
+(TOPDOWN.BACKEND_BOUND.MEMORY.DATA.SLOTS - TOPDOWN.BACKEND_BOUND.MEMORY.DATA.L1_MISS.SLOTS) / TOPDOWN.SLOTS
+(TOPDOWN.BACKEND_BOUND.MEMORY.DATA.L1_MISS.SLOTS - TOPDOWN.BACKEND_BOUND.MEMORY.DATA.LL_MISS.SLOTS) / TOPDOWN.SLOTS
+TOPDOWN.BACKEND_BOUND.MEMORY.DATA.LL_MISS.SLOTS / TOPDOWN.SLOTS
+
+These correspond to L1_BOUND, LL_BOUND, and EXTERNAL_MEM_BOUND, respectively.  For implementations with an intermediate cache level (e.g., an L2 cache between L1 and LL) that defines a corresponding L2_MISS event, L2_BOUND is similarly derived from L1_MISS minus L2_MISS, and LL_BOUND from L2_MISS minus LL_MISS.  Memory Address L4 metrics (TLB L1_BOUND, TLB LL_BOUND, and PAGE_WALK_BOUND) follow the same pattern using the TLB.L1_MISS and TLB.LL_MISS events.
+
 === Common Metrics
 
 The following are common metrics expressed as formulas of standard events.
