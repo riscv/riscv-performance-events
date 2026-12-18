@@ -141,6 +141,7 @@ NOTE: _Implementations may execute some memory accesses post-retirement.  In suc
 |===
 | <tlb> | Instructions for which the data address translation hit in the selected TLB.  See TLB naming standards in <<TLB Events>>.
 | <tlb>.MISS | Instructions for which the data address translation missed in the selected TLB. See TLB naming standards in <<TLB Events>>. 
+| <tlb>.MERGE | Instructions for which the data address translation merged with an outstanding miss in the selected TLB.  See TLB naming standards in <<TLB Events>>.
 |===
 
 ==== Vector Instruction Events
@@ -354,6 +355,7 @@ NOTE: _Non-speculative fetch events may allow precise attribution; however, non-
 |===
 | <tlb> | Instruction fetches for which the address translation hit in the selected TLB.  See TLB naming standards in <<TLB Events>>.
 | <tlb>.MISS | Instruction fetches for which the address translation missed in the selected TLB.  See TLB naming standards in <<TLB Events>>.
+| <tlb>.MERGE | Instruction fetches for which the address translation merged with an outstanding miss in the selected TLB.  See TLB naming standards in <<TLB Events>>.
 |===
 
 .FETCH Events
